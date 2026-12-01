@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monte Carlo Methods | Ma3</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f2f4f7;
+      --text: #1a1d21;
+      --text-muted: #5a6270;
+      --border: #dfe3e8;
+      --accent: #1d4ed8;
+      --badge-bg: #eef2ff;
+      --badge-text: #1e40af;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111317;
+      --surface: #181b20;
+      --surface-hover: #21252c;
+      --text: #e6e8ec;
+      --text-muted: #9aa2b1;
+      --border: #2b303b;
+      --accent: #60a5fa;
+      --badge-bg: #1e293b;
+      --badge-text: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 14px;
+      padding: 24px 16px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .theme-btn {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .search-input {
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .branch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .branch-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    a.branch-card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    a.branch-card:focus {
+      outline: none;
+    }
+
+    .branch-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .branch-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .link-item:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .link-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .link-item a:hover {
+      text-decoration: underline;
+    }
+
+    .link-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      display: none;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar">
+      <a href="index.html" class="back-link">&larr; Back to Ma3 Tree</a>
+      <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+    </nav>
+
+    <header>
+      <span class="topic-badge">65C05 &bull; Numerical Analysis</span>
+      <h1>Monte Carlo Methods</h1>
+      <p class="subtitle">
+        Stochastic quadrature $\hat{I}_N = \frac{1}{N}\sum_{i=1}^{N} f(X_i)$, variance reduction, importance sampling, and Markov chain simulation for high-dimensional integrals and expectations.
+      </p>
+    </header>
+
+    <section aria-labelledby="topics-heading">
+      <div class="section-header">
+        <h2 id="topics-heading">Core Topics &amp; Methods</h2>
+        <input
+          type="search"
+          id="branchFilter"
+          class="search-input"
+          placeholder="Filter topic..."
+          aria-label="Filter Monte Carlo Methods topics"
+        />
+      </div>
+
+      <div class="branch-grid" id="branchGrid">
+        <div class="branch-card" data-search="monte carlo integration expectation quadrature high dimensional convergence error">
+          <div class="branch-title">Monte Carlo Integration</div>
+          <div class="branch-desc">Estimating $\mathbb{E}[f(X)] = \int_{\Omega} f(x)p(x)\,dx$ via independent samples with root-mean-square error $\mathcal{O}(N^{-1/2})$.</div>
+        </div>
+
+        <div class="branch-card" data-search="variance reduction antithetic variates control variates stratified sampling common random numbers">
+          <div class="branch-title">Variance Reduction Techniques</div>
+          <div class="branch-desc">Antithetic variates, control variates, stratified sampling, and conditioning to minimize estimator variance $\operatorname{Var}(\hat{I}_N)$.</div>
+        </div>
+
+        <div class="branch-card" data-search="importance sampling rejection sampling proposal distribution likelihood ratio weights">
+          <div class="branch-title">Importance &amp; Rejection Sampling</div>
+          <div class="branch-desc">Sampling from target densities $\pi(x)$ using proposal distributions $q(x)$ and likelihood weights $w(x) = \pi(x)/q(x)$.</div>
+        </div>
+
+        <div class="branch-card" data-search="markov chain monte carlo mcmc metropolis hastings gibbs sampling hamiltonian stationary">
+          <div class="branch-title">Markov Chain Monte Carlo (MCMC)</div>
+          <div class="branch-desc">Metropolis&ndash;Hastings, Gibbs sampling, and Hamiltonian Monte Carlo for sampling from unnormalized high-dimensional densities.</div>
+        </div>
+
+        <div class="branch-card" data-search="sequential monte carlo particle filters state space resampling dynamical systems">
+          <div class="branch-title">Sequential Monte Carlo</div>
+          <div class="branch-desc">Particle filters, sequential importance resampling, and recursive Bayesian estimation in nonlinear state-space models.</div>
+        </div>
+
+        <a href="65C10.html" class="branch-card" data-search="65C10 random number generation pseudorandom inverse transform variate sampling">
+          <div class="branch-title">Random Number Generation (65C10)</div>
+          <div class="branch-desc">Pseudorandom generators, inverse transform method $X = F^{-1}(U)$, and discrete or continuous variate generation.</div>
+        </a>
+
+        <a href="65C20.html" class="branch-card" data-search="65C20 probabilistic models numerical simulation stochastic systems">
+          <div class="branch-title">Probabilistic Models &amp; Simulation (65C20)</div>
+          <div class="branch-desc">Stochastic modeling, discrete-event simulation, and numerical experiments in applied mathematics.</div>
+        </a>
+
+        <a href="65D30.html" class="branch-card" data-search="65D30 quasi monte carlo low discrepancy sequences sobol halton koksma hlawka">
+          <div class="branch-title">Quasi-Monte Carlo &amp; Quadrature (65D30)</div>
+          <div class="branch-desc">Low-discrepancy sequences (Sobol, Halton) and deterministic Koksma&ndash;Hlawka error bounds $\mathcal{O}((\log N)^d / N)$.</div>
+        </a>
+      </div>
+      <p class="empty-state" id="emptyState">No matching topics found.</p>
+    </section>
+
+    <section aria-labelledby="links-heading">
+      <div class="section-header">
+        <h2 id="links-heading">Links &amp; Resources</h2>
+      </div>
+
+      <ul class="link-list">
+        <li class="link-item">
+          <a href="https://swrdfgd.github.io/AdvancedRNGEngine/" target="_blank" rel="noopener noreferrer">
+            Advanced RNG Engine
+          </a>
+          <span class="link-meta">
+            https://swrdfgd.github.io/AdvancedRNGEngine/ &bull; Statistical probability sampling tool for generating random samples across discrete (Uniform, Binomial, Poisson, Geometric, Negative Binomial) and continuous (Uniform, Normal, Log-Normal, Exponential, Cauchy, Weibull, Gamma, Beta) distributions.
+          </span>
+        </li>
+
+        <li class="link-item">
+          <a href="https://artowen.su.domains/mc/" target="_blank" rel="noopener noreferrer">
+            Monte Carlo Theory, Methods and Examples (Art B. Owen)
+          </a>
+          <span class="link-meta">
+            https://artowen.su.domains/mc/ &bull; Open-access monograph covering Monte Carlo integration, variance reduction, importance sampling, Markov chain Monte Carlo, and quasi-Monte Carlo.
+          </span>
+        </li>
+
+        <li class="link-item">
+          <a href="https://link.springer.com/book/10.1007/978-1-4757-4145-2" target="_blank" rel="noopener noreferrer">
+            Monte Carlo Statistical Methods (C. P. Robert &amp; G. Casella)
+          </a>
+          <span class="link-meta">
+            https://link.springer.com/book/10.1007/978-1-4757-4145-2 &bull; Standard reference covering random variable generation, Monte Carlo integration, MCMC convergence, and stochastic simulation.
+          </span>
+        </li>
+
+        <li class="link-item">
+          <a href="https://www.gnu.org/software/gsl/doc/html/randist.html" target="_blank" rel="noopener noreferrer">
+            GNU Scientific Library (GSL) &mdash; Random Number Distributions
+          </a>
+          <span class="link-meta">
+            https://www.gnu.org/software/gsl/doc/html/randist.html &bull; Algorithmic documentation and density specifications for discrete and continuous probability distribution samplers.
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('ma3-theme');
+
+    if (savedTheme === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = 'Light Mode';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('ma3-theme', 'light');
+        themeToggle.textContent = 'Dark Mode';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('ma3-theme', 'dark');
+        themeToggle.textContent = 'Light Mode';
+      }
+    });
+
+    const filterInput = document.getElementById('branchFilter');
+    const cards = document.querySelectorAll('.branch-card');
+    const emptyState = document.getElementById('emptyState');
+
+    filterInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent + ' ' + card.dataset.search).toLowerCase();
+        const match = text.includes(query);
+        card.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

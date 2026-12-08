@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integration: Length, Area, Volume — Ma3</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --text-main: #1a202c;
+      --text-muted: #4a5568;
+      --accent: #2b6cb0;
+      --accent-hover: #1a4971;
+      --border: rgba(26, 32, 44, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, #f4f7fa 0%, #e6eef8 100%);
+      transition: background 0.6s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .breadcrumb {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      color: #111827;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      color: #1f2937;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #2d3748;
+    }
+
+    .formula-block {
+      background: rgba(247, 250, 252, 0.85);
+      border-left: 3px solid var(--accent);
+      padding: 0.85rem 1.15rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+      overflow-x: auto;
+    }
+
+    .video-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .tiktok-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .external-link {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .external-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .external-link a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .topic-list, .ref-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .topic-list li a, .ref-list li a {
+      display: block;
+      padding: 0.6rem 0.85rem;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.93rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .topic-list li a:hover, .ref-list li a:hover {
+      background: #edf2f7;
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Ma3</a> /
+      <a href="26-XX.html">Real Functions</a> /
+      <a href="26Bxx.html">Functions of Several Variables</a>
+    </nav>
+
+    <h1>Integration: Length, Area, Volume</h1>
+
+    <section>
+      <p>
+        Multiple integration extends the definite integral to scalar functions defined over regions in $\mathbb{R}^2$ and $\mathbb{R}^3$, providing rigorous formulations for arc length, surface area, and volume of solids.
+      </p>
+
+      <div class="formula-block">
+        $$L = \int_a^b \|\mathbf{r}'(t)\|\,dt, \qquad S = \iint_D \sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2}\,dA$$
+      </div>
+
+      <p>
+        For regions exhibiting rotational or radial symmetry, transforming Cartesian coordinates into cylindrical coordinates $(r, \theta, z)$ simplifies iterated triple integrals via the Jacobian determinant $r$:
+      </p>
+
+      <div class="formula-block">
+        $$V = \iiint_{E} dV = \iint_{D} \int_{u_1(r,\theta)}^{u_2(r,\theta)} r \, dz \, dr \, d\theta$$
+      </div>
+
+      <p>
+        More generally, under a smooth one-to-one coordinate transformation $(x, y, z) = T(u, v, w)$ mapping $E^*$ onto $E$, volume elements transform according to:
+      </p>
+
+      <div class="formula-block">
+        $$\iiint_{E} f(x,y,z)\,dx\,dy\,dz = \iiint_{E^*} f(T(u,v,w)) \left|\frac{\partial(x,y,z)}{\partial(u,v,w)}\right| du\,dv\,dw$$
+      </div>
+    </section>
+
+    <section>
+      <h2>Worked Example</h2>
+      <div class="video-section">
+        <iframe height="578" width="325" src="https://www.tiktok.com/player/v1/7353162620221918469?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" title="Video Tugas Kalkulus Lanjut 2 Integral Lipat 3: Part 5 oleh Rayhan Khalid Ciptoadi (202279027)" allowfullscreen loading="lazy"></iframe>
+        <p class="external-link">
+          <a href="https://www.tiktok.com/@rayhankc12/video/7353162620221918469" target="_blank" rel="noopener noreferrer">
+            Watch on TikTok (@rayhankc12)
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related Topics</h2>
+      <ul class="topic-list">
+        <li><a href="26Bxx.html">Functions of Several Variables</a></li>
+        <li><a href="26B05.html">Differentiation of Functions of Several Variables</a></li>
+        <li><a href="26B12.html">Calculus of Vector Functions</a></li>
+        <li><a href="26B20.html">Integral Formulas of Stokes and Gauss</a></li>
+        <li><a href="28A75.html">Length, Area, Volume, Other Geometric Measure Theory</a></li>
+        <li><a href="97I50.html">Integral Calculus</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <ul class="ref-list">
+        <li>
+          <a href="https://www.jstor.org/action/doBasicSearch?Query=multiple+integration+volume+cylindrical+coordinates" target="_blank" rel="noopener noreferrer">
+            JSTOR: Multiple Integration &amp; Volume
+          </a>
+        </li>
+        <li>
+          <a href="https://www.google.com/search?q=site:blogspot.com+%22triple+integral%22+%22cylindrical+coordinates%22" target="_blank" rel="noopener noreferrer">
+            Blogspot: Triple Integrals in Cylindrical Coordinates
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    (function applySoftGradient() {
+      const palettes = [
+        "#f3f6fa", "#e8eff7", "#eef4f2", "#f5f2eb", "#edf0f7", "#eaf4f4"
+      ];
+      let count = 2;
+      while (Math.random() < 0.5 && count < palettes.length) {
+        count++;
+      }
+      const chosen = [];
+      for (let i = 0; i < count; i++) {
+        const pick = palettes[Math.floor(Math.random() * palettes.length)];
+        chosen.push(pick);
+      }
+      const angle = Math.floor(Math.random() * 360);
+      document.body.style.background = `linear-gradient(${angle}deg, ${chosen.join(", ")})`;
+    })();
+  </script>
+</body>
+</html>
